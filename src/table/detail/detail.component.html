@@ -1,0 +1,17 @@
+<div class="user-detail-card" *ngIf="user">
+  <h2 class="user-name">{{ user.name }}</h2>
+  <div class="user-meta">
+    <span class="user-id">ID: {{ user.id }}</span>
+    <span class="user-version">Version: {{ user.version }}</span>
+  </div>
+
+  <div class="user-info-group">
+    <label>Language:</label>
+    <span>{{ user.language }}</span>
+  </div>
+
+  <div class="user-info-group bio-section">
+    <label>Bio:</label>
+    <p>{{ user.bio }}</p>
+  </div>
+</div>

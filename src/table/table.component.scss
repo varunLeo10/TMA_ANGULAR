@@ -1,0 +1,86 @@
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(60, 60, 60, 0.07);
+  overflow: hidden;
+
+  thead {
+    background: linear-gradient(90deg, #0066ff 0%, #00ccff 100%);
+    color: #fff;
+  }
+  th,
+  td {
+    padding: 12px 16px;
+    text-align: left;
+  }
+  th {
+    font-weight: bold;
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e0e7ef;
+  }
+
+  tbody {
+    tr {
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .user-row {
+      &:nth-child(even) {
+        background: #f3f8ff;
+      }
+      &:hover {
+        background: #e6f0fb;
+      }
+    }
+  }
+
+  td {
+    color: #303846;
+    font-size: 15px;
+    vertical-align: top;
+    border-bottom: 1px solid #eef3fa;
+    word-break: break-word;
+    transform: scale(1.05);
+  }
+  .no-data {
+    text-align: center;
+    margin-top: 24px;
+    color: #888ca0;
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 900px) {
+  .table,
+  .table thead,
+  .table tbody,
+  .table th,
+  .table td,
+  .table tr {
+    display: block;
+  }
+  .table {
+    thead {
+      display: none;
+    }
+    td {
+      position: relative;
+      padding-left: 48%;
+      &::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 16px;
+        top: 12px;
+        font-weight: bold;
+        text-transform: capitalize;
+        color: #1854e6;
+      }
+    }
+  }
+}

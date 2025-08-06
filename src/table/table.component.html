@@ -1,0 +1,32 @@
+<ng-container *ngIf="users | async as userList">
+  <table *ngIf="userList && userList.length > 0" class="table">
+    <thead>
+      <tr>
+        <th *ngFor="let column of tableColumns" class="table-header">
+          {{ column }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        (click)="showDetails(user.id)"
+        class="user-row"
+        *ngFor="let user of userList; let i = index"
+      >
+        <ng-container *ngFor="let column of tableColumns">
+          <td
+            title="to edit please double click"
+            [appEditable]="{
+              column: $any(column),
+              index: i
+            }"
+            class="table-cell"
+          >
+            {{ user[column] }}
+          </td>
+        </ng-container>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="userList.length === 0" class="no-data">No users found.</div>
+</ng-container>
